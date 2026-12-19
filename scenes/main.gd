@@ -118,6 +118,11 @@ func has_kibori(id: String) -> bool:
 	return save.get_value("kibori", id, false)
 
 
+# 「1日のおわり」を見たか。木彫りのことは、これを見るまで画面に出さない（隠し要素なので）
+func seen_ending() -> bool:
+	return save.get_value("story", "ending", false)
+
+
 func _save() -> void:
 	save.save(SAVE_PATH)
 
@@ -138,7 +143,7 @@ func title() -> void:
 	var y := 380.0
 	for id in STAGE_ORDER:
 		var mark := "★ " if is_clear(id) else ""
-		var kb := "　木彫り○" if has_kibori(id) else ""
+		var kb := "　木彫り○" if seen_ending() and has_kibori(id) else ""
 		var b := _button(mark + STAGE_NAMES[id] + kb, 32, 560, 110)
 		b.position = Vector2(80, y)
 		if STAGE_FILES.has(id):
@@ -428,11 +433,12 @@ func clear_stage() -> void:
 	t.position = Vector2(0, 360)
 	t.size = Vector2(720, 70)
 	root.add_child(t)
-	var kb := has_kibori(stage_id)
-	var s := _label("小さな木彫り：見つけた！" if kb else "小さな木彫り：まだ見つけていない……どこかにあるかも？", 28, ACCENT if kb else Color("8a6a5a"))
-	s.position = Vector2(40, 470)
-	s.size = Vector2(640, 90)
-	root.add_child(s)
+	if seen_ending():   # 木彫りのことは「1日のおわり」を見たあとだけ
+		var kb := has_kibori(stage_id)
+		var s := _label("小さな木彫り：見つけた！" if kb else "小さな木彫り：まだ見つけていない……どこかにあるかも？", 28, ACCENT if kb else Color("8a6a5a"))
+		s.position = Vector2(40, 470)
+		s.size = Vector2(640, 90)
+		root.add_child(s)
 	var b := _button("タイトルへ", 32)
 	b.position = Vector2(100, 640)
 	b.pressed.connect(title)
