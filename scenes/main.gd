@@ -15,7 +15,7 @@ const STAGE_FILES := {
 }
 const STAGE_NAMES := {"asa": "朝・お家", "hiru": "昼・骨董市", "yoru": "晩・閉店後の喫茶店"}
 const STAGE_ORDER := ["asa", "hiru", "yoru"]
-const SAVE_PATH := "user://save.cfg"
+var save_path := "user://save.cfg"   # テストのときは別のファイルにする
 
 var ui: CanvasLayer
 var root: Control
@@ -46,7 +46,7 @@ var talk_cb := Callable()
 
 
 func _ready() -> void:
-	save.load(SAVE_PATH)
+	save.load(save_path)
 	ui = CanvasLayer.new()
 	add_child(ui)
 	title()
@@ -124,7 +124,7 @@ func seen_ending() -> bool:
 
 
 func _save() -> void:
-	save.save(SAVE_PATH)
+	save.save(save_path)
 
 
 # ---------------------------------------------------------------- タイトル

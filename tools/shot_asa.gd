@@ -34,6 +34,7 @@ func _initialize() -> void:
 	m = load("res://scenes/main.tscn").instantiate()
 	root.add_child(m)
 	m.save = ConfigFile.new()   # まっさらな状態で
+	m.save_path = "user://test_save.cfg"   # 本物のセーブは上書きしない
 	await _shot("0_title")
 	m.start_stage("asa")
 	await _shot("1_start")
