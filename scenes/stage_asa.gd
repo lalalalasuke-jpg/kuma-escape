@@ -4,6 +4,7 @@ extends RefCounted
 # 隠し: 窓辺に小さな妹ぐまの木彫り
 
 var m   # main.gd
+var hint_label := "ヒント"
 
 const FIRST_VIEW := "room"
 const ITEMS := {

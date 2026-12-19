@@ -12,6 +12,13 @@ const SCENE_Y := 100.0               # 絵（720×540）の上のはし
 const SC := 720.0 / 2304.0           # 元の絵（2304×1728）→ 画面 の倍率
 const STAGE_FILES := {
 	"asa": "res://scenes/stage_asa.gd",
+	"hiru": "res://scenes/stage_hiru.gd",
+}
+# 話すときに絵の右に出す立ち絵
+const CH_FILES := {
+	"店主": "res://art/ch/inu.png",
+	"マスター": "res://art/ch/hitsuji.png",
+	"妹ぐま": "res://art/ch/imouto.png",
 }
 const STAGE_NAMES := {"asa": "朝・お家", "hiru": "昼・骨董市", "yoru": "晩・閉店後の喫茶店"}
 const STAGE_ORDER := ["asa", "hiru", "yoru"]
@@ -39,6 +46,7 @@ var msg_mark: Label
 var inv_row: HBoxContainer
 var inv_info: Label
 var tap_catch: Button
+var portrait: TextureRect
 
 # 会話
 var talk_q: Array = []
@@ -143,7 +151,9 @@ func title() -> void:
 	var y := 380.0
 	for id in STAGE_ORDER:
 		var mark := "★ " if is_clear(id) else ""
-		var kb := "　木彫り○" if seen_ending() and has_kibori(id) else ""
+		var kb := ""
+		if seen_ending():   # 「1日のおわり」を見たあとは、どのステージの木彫りがまだかわかるように
+			kb = "　木彫り：○" if has_kibori(id) else "　木彫り：？"
 		var b := _button(mark + STAGE_NAMES[id] + kb, 32, 560, 110)
 		b.position = Vector2(80, y)
 		if STAGE_FILES.has(id):
@@ -182,8 +192,8 @@ func _build_stage_ui() -> void:
 	name_l.position = Vector2(24, 28)
 	name_l.size = Vector2(360, 44)
 	root.add_child(name_l)
-	var hint := _button("ヒント", 24, 130, 64)
-	hint.position = Vector2(420, 18)
+	var hint := _button(stage.hint_label, 24, 150, 64)
+	hint.position = Vector2(400, 18)
 	hint.pressed.connect(_on_hint)
 	root.add_child(hint)
 	var quit := _button("タイトル", 24, 130, 64)
@@ -204,6 +214,14 @@ func _build_stage_ui() -> void:
 	deco.size = Vector2(720, 540)
 	deco.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	root.add_child(deco)
+	portrait = TextureRect.new()
+	portrait.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	portrait.position = Vector2(470, SCENE_Y + 120)
+	portrait.size = Vector2(240, 420)
+	portrait.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	portrait.visible = false
+	root.add_child(portrait)
 	back_btn = _button("← もどる", 26, 200, 64)
 	back_btn.position = Vector2(20, SCENE_Y + 540 + 14)
 	back_btn.pressed.connect(_on_back)
@@ -332,6 +350,11 @@ func _show_line() -> void:
 	msg_name.text = l[0]
 	msg_text.text = l[1]
 	msg_mark.visible = true
+	if CH_FILES.has(l[0]):
+		portrait.texture = _tex(CH_FILES[l[0]])
+		portrait.visible = true
+	elif l[0] != "":
+		portrait.visible = false
 
 
 func _talk_next() -> void:
@@ -339,6 +362,7 @@ func _talk_next() -> void:
 	if talk_q.is_empty():
 		tap_catch.visible = false
 		msg_mark.visible = false
+		portrait.visible = false
 		var cb := talk_cb
 		talk_cb = Callable()
 		if cb.is_valid():
