@@ -1,0 +1,439 @@
+extends Node2D
+# くま紳士の脱出ゲーム（仮）の本体。
+# タイトル・ステージの画面（絵・メッセージ・持ち物）・会話・セーブを受け持つ。
+# ステージごとの中身（調べたときのセリフや謎）は scenes/stage_*.gd に書く。
+
+const INK := Color("3a2a20")
+const BROWN := Color("5a4636")
+const ACCENT := Color("a0522d")
+const PAPER := Color("f3ead2")
+
+const SCENE_Y := 100.0               # 絵（720×540）の上のはし
+const SC := 720.0 / 2304.0           # 元の絵（2304×1728）→ 画面 の倍率
+const STAGE_FILES := {
+	"asa": "res://scenes/stage_asa.gd",
+}
+const STAGE_NAMES := {"asa": "朝・お家", "hiru": "昼・骨董市", "yoru": "晩・閉店後の喫茶店"}
+const STAGE_ORDER := ["asa", "hiru", "yoru"]
+const SAVE_PATH := "user://save.cfg"
+
+var ui: CanvasLayer
+var root: Control
+var save := ConfigFile.new()
+
+# ステージ中の状態
+var stage: RefCounted
+var stage_id := ""
+var view := ""                 # いま見ている画面（部屋・アップ）
+var items: Array = []          # 持ち物（id の並び）
+var selected := ""             # 選んでいる持ち物
+var flags := {}                # ステージの進み具合
+
+# 画面の部品
+var scene_img: TextureRect
+var deco: Control              # 絵の上に重ねるもの（木彫りなど）
+var back_btn: Button
+var msg_name: Label
+var msg_text: Label
+var msg_mark: Label
+var inv_row: HBoxContainer
+var inv_info: Label
+var tap_catch: Button
+
+# 会話
+var talk_q: Array = []
+var talk_cb := Callable()
+
+
+func _ready() -> void:
+	save.load(SAVE_PATH)
+	ui = CanvasLayer.new()
+	add_child(ui)
+	title()
+
+
+# ---------------------------------------------------------------- 部品
+func _clear() -> Control:
+	if root:
+		root.queue_free()
+	root = Control.new()
+	root.size = Vector2(720, 1280)
+	ui.add_child(root)
+	var bg := ColorRect.new()
+	bg.color = PAPER
+	bg.size = Vector2(720, 1280)
+	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	root.add_child(bg)
+	return root
+
+
+func _label(s: String, size: int, col := INK) -> Label:
+	var l := Label.new()
+	l.text = s
+	l.add_theme_font_size_override("font_size", size)
+	l.add_theme_color_override("font_color", col)
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	l.autowrap_mode = TextServer.AUTOWRAP_ARBITRARY
+	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return l
+
+
+func _sbox(bg: Color, border: Color, w := 3) -> StyleBoxFlat:
+	var s := StyleBoxFlat.new()
+	s.bg_color = bg
+	s.border_color = border
+	s.set_border_width_all(w)
+	s.set_corner_radius_all(14)
+	return s
+
+
+func _button(s: String, size := 30, w := 520.0, h := 88.0) -> Button:
+	var b := Button.new()
+	b.text = s
+	b.custom_minimum_size = Vector2(w, h)
+	b.size = Vector2(w, h)
+	b.add_theme_font_size_override("font_size", size)
+	b.add_theme_color_override("font_color", INK)
+	b.add_theme_color_override("font_hover_color", INK)
+	b.add_theme_color_override("font_pressed_color", INK)
+	b.add_theme_color_override("font_disabled_color", Color("a89a88"))
+	b.add_theme_stylebox_override("normal", _sbox(Color("fffaf0"), BROWN))
+	b.add_theme_stylebox_override("hover", _sbox(Color("fff3dc"), BROWN))
+	b.add_theme_stylebox_override("pressed", _sbox(Color("f0e0c0"), BROWN))
+	b.add_theme_stylebox_override("disabled", _sbox(Color("eee6d6"), Color("c8b8a0")))
+	b.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
+	return b
+
+
+func _tex(path: String) -> Texture2D:
+	return load(path) if ResourceLoader.exists(path) else null
+
+
+# ---------------------------------------------------------------- セーブ
+func is_clear(id: String) -> bool:
+	return save.get_value("clear", id, false)
+
+
+func has_kibori(id: String) -> bool:
+	return save.get_value("kibori", id, false)
+
+
+func _save() -> void:
+	save.save(SAVE_PATH)
+
+
+# ---------------------------------------------------------------- タイトル
+func title() -> void:
+	stage = null
+	Snd.bgm("day")
+	_clear()
+	var t := _label("くま紳士の脱出ゲーム（仮）", 44, BROWN)
+	t.position = Vector2(0, 170)
+	t.size = Vector2(720, 70)
+	root.add_child(t)
+	var sub := _label("朝・昼・晩、どこからでも遊べます", 26, Color("8a6a5a"))
+	sub.position = Vector2(0, 250)
+	sub.size = Vector2(720, 40)
+	root.add_child(sub)
+	var y := 380.0
+	for id in STAGE_ORDER:
+		var mark := "★ " if is_clear(id) else ""
+		var kb := "　木彫り○" if has_kibori(id) else ""
+		var b := _button(mark + STAGE_NAMES[id] + kb, 32, 560, 110)
+		b.position = Vector2(80, y)
+		if STAGE_FILES.has(id):
+			b.pressed.connect(start_stage.bind(id))
+		else:
+			b.disabled = true
+			b.text = STAGE_NAMES[id] + "（じゅんびちゅう）"
+		root.add_child(b)
+		y += 140
+	var all_clear := STAGE_ORDER.all(func(i): return is_clear(i))
+	var e := _button("1日のおわり" if all_clear else "？？？（3つクリアで見られます）", 28, 560, 90)
+	e.position = Vector2(80, y + 20)
+	e.disabled = true   # まだ作っていない
+	root.add_child(e)
+
+
+# ---------------------------------------------------------------- ステージ
+func start_stage(id: String) -> void:
+	Snd.sfx("click")
+	stage_id = id
+	items = []
+	selected = ""
+	flags = {}
+	stage = load(STAGE_FILES[id]).new()
+	stage.m = self
+	_build_stage_ui()
+	goto_view(stage.FIRST_VIEW)
+	stage.start()
+
+
+func _build_stage_ui() -> void:
+	_clear()
+	# 上のバー
+	var name_l := _label(STAGE_NAMES[stage_id], 28, BROWN)
+	name_l.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+	name_l.position = Vector2(24, 28)
+	name_l.size = Vector2(360, 44)
+	root.add_child(name_l)
+	var hint := _button("ヒント", 24, 130, 64)
+	hint.position = Vector2(420, 18)
+	hint.pressed.connect(_on_hint)
+	root.add_child(hint)
+	var quit := _button("タイトル", 24, 130, 64)
+	quit.position = Vector2(566, 18)
+	quit.pressed.connect(_on_quit)
+	root.add_child(quit)
+	# 絵
+	scene_img = TextureRect.new()
+	scene_img.position = Vector2(0, SCENE_Y)
+	scene_img.size = Vector2(720, 540)
+	scene_img.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	scene_img.stretch_mode = TextureRect.STRETCH_SCALE
+	scene_img.mouse_filter = Control.MOUSE_FILTER_STOP
+	scene_img.gui_input.connect(_on_scene_input)
+	root.add_child(scene_img)
+	deco = Control.new()
+	deco.position = Vector2(0, SCENE_Y)
+	deco.size = Vector2(720, 540)
+	deco.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	root.add_child(deco)
+	back_btn = _button("← もどる", 26, 200, 64)
+	back_btn.position = Vector2(20, SCENE_Y + 540 + 14)
+	back_btn.pressed.connect(_on_back)
+	root.add_child(back_btn)
+	# メッセージ
+	var panel := Panel.new()
+	panel.position = Vector2(20, 740)
+	panel.size = Vector2(680, 250)
+	panel.add_theme_stylebox_override("panel", _sbox(Color(1, 0.98, 0.94), BROWN, 4))
+	panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	root.add_child(panel)
+	msg_name = _label("", 28, ACCENT)
+	msg_name.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+	msg_name.position = Vector2(48, 756)
+	msg_name.size = Vector2(620, 40)
+	root.add_child(msg_name)
+	msg_text = _label("", 30)
+	msg_text.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+	msg_text.vertical_alignment = VERTICAL_ALIGNMENT_TOP
+	msg_text.position = Vector2(48, 800)
+	msg_text.size = Vector2(624, 150)
+	root.add_child(msg_text)
+	msg_mark = _label("▼", 22, Color("8a6a5a"))
+	msg_mark.position = Vector2(640, 950)
+	msg_mark.size = Vector2(40, 30)
+	root.add_child(msg_mark)
+	# 持ち物
+	var inv_t := _label("持ち物", 24, Color("8a6a5a"))
+	inv_t.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+	inv_t.position = Vector2(28, 1004)
+	inv_t.size = Vector2(200, 34)
+	root.add_child(inv_t)
+	inv_row = HBoxContainer.new()
+	inv_row.position = Vector2(24, 1042)
+	inv_row.add_theme_constant_override("separation", 10)
+	root.add_child(inv_row)
+	inv_info = _label("", 24, Color("6a5040"))
+	inv_info.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+	inv_info.position = Vector2(28, 1170)
+	inv_info.size = Vector2(664, 80)
+	root.add_child(inv_info)
+	# 会話中に画面のどこを押しても次へ進むための、透明なボタン
+	tap_catch = Button.new()
+	tap_catch.flat = true
+	tap_catch.position = Vector2.ZERO
+	tap_catch.size = Vector2(720, 1280)
+	tap_catch.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
+	tap_catch.pressed.connect(_talk_next)
+	tap_catch.visible = false
+	root.add_child(tap_catch)
+	_refresh_inv()
+
+
+func goto_view(v: String) -> void:
+	view = v
+	var info: Dictionary = stage.VIEWS[v]
+	scene_img.texture = _tex(stage.view_bg(v))
+	back_btn.visible = info.get("back", "") != ""
+	for c in deco.get_children():
+		c.queue_free()
+	stage.decorate(v, deco)
+
+
+func _on_back() -> void:
+	if talking():
+		return
+	Snd.sfx("tap")
+	goto_view(stage.VIEWS[view]["back"])
+
+
+func _on_quit() -> void:
+	Snd.sfx("click")
+	title()
+
+
+func _on_hint() -> void:
+	if talking():
+		return
+	Snd.sfx("paper")
+	say(stage.hint())
+
+
+# 絵をタップしたとき。元の絵の座標にもどして、どこを押したか調べる
+func _on_scene_input(ev: InputEvent) -> void:
+	if not (ev is InputEventMouseButton and ev.pressed and ev.button_index == MOUSE_BUTTON_LEFT):
+		return
+	if talking():
+		return
+	var p: Vector2 = ev.position / SC
+	var hit := ""
+	for s in stage.VIEWS[view]["spots"]:
+		var r: Array = s[1]
+		if p.x >= r[0] and p.x <= r[2] and p.y >= r[1] and p.y <= r[3]:
+			hit = s[0]
+			break
+	if not stage.spot_enabled(view, hit):
+		hit = ""
+	Snd.sfx("tap")
+	if hit == "":
+		stage.on_empty(view)
+	elif selected != "":
+		var item := selected
+		_select("")
+		stage.on_use(view, hit, item)
+	else:
+		stage.on_tap(view, hit)
+
+
+# ---------------------------------------------------------------- 会話（メッセージ欄）
+# lines は [["名前", "文"], ...]。名前 "" は地の文。cb は全部読んだあとに呼ぶ
+func say(lines: Array, cb := Callable()) -> void:
+	talk_q.append_array(lines)
+	if cb.is_valid():
+		talk_cb = cb
+	if not tap_catch.visible:
+		tap_catch.visible = true
+		_show_line()
+
+
+func talking() -> bool:
+	return tap_catch != null and tap_catch.visible
+
+
+func _show_line() -> void:
+	var l: Array = talk_q[0]
+	msg_name.text = l[0]
+	msg_text.text = l[1]
+	msg_mark.visible = true
+
+
+func _talk_next() -> void:
+	talk_q.pop_front()
+	if talk_q.is_empty():
+		tap_catch.visible = false
+		msg_mark.visible = false
+		var cb := talk_cb
+		talk_cb = Callable()
+		if cb.is_valid():
+			cb.call()
+		return
+	Snd.sfx("tap", 1.2)
+	_show_line()
+
+
+# ---------------------------------------------------------------- 持ち物
+func has(item: String) -> bool:
+	return items.has(item)
+
+
+func give(item: String) -> void:
+	if not items.has(item):
+		items.append(item)
+	Snd.sfx("good")
+	_refresh_inv()
+
+
+func take(item: String) -> void:
+	items.erase(item)
+	if selected == item:
+		selected = ""
+	_refresh_inv()
+
+
+func _select(item: String) -> void:
+	selected = item
+	_refresh_inv()
+
+
+func _refresh_inv() -> void:
+	if inv_row == null:
+		return
+	for c in inv_row.get_children():
+		c.queue_free()
+	for i in 6:
+		var b := Button.new()
+		b.custom_minimum_size = Vector2(102, 112)
+		var on: bool = i < items.size() and items[i] == selected
+		b.add_theme_stylebox_override("normal", _sbox(Color("fff3dc") if on else Color("fffaf0"), ACCENT if on else Color("c8b8a0"), 5 if on else 3))
+		b.add_theme_stylebox_override("hover", _sbox(Color("fff3dc"), ACCENT if on else BROWN, 5 if on else 3))
+		b.add_theme_stylebox_override("pressed", _sbox(Color("f0e0c0"), BROWN))
+		b.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
+		if i < items.size():
+			var id: String = items[i]
+			var ic := TextureRect.new()
+			ic.texture = _tex(stage.ITEMS[id]["icon"])
+			ic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+			ic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+			ic.position = Vector2(9, 12)
+			ic.size = Vector2(84, 88)
+			ic.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			b.add_child(ic)
+			b.pressed.connect(_on_item.bind(id))
+		else:
+			b.disabled = true
+			b.add_theme_stylebox_override("disabled", _sbox(Color("f6eedd"), Color("ddd0bb")))
+		inv_row.add_child(b)
+	if selected != "":
+		inv_info.text = "%s を選んでいます。使いたいところをタップ（もう一度押すと調べる）" % stage.ITEMS[selected]["name"]
+	else:
+		inv_info.text = ""
+
+
+func _on_item(id: String) -> void:
+	if talking():
+		return
+	Snd.sfx("click")
+	if selected == id:
+		_select("")
+		stage.on_look(id)
+	else:
+		_select(id)
+
+
+# ---------------------------------------------------------------- クリア・木彫り
+func found_kibori() -> void:
+	save.set_value("kibori", stage_id, true)
+	_save()
+	Snd.sfx("secret")
+
+
+func clear_stage() -> void:
+	save.set_value("clear", stage_id, true)
+	_save()
+	Snd.sfx("jingle")
+	_clear()
+	var t := _label("%s　クリア！" % STAGE_NAMES[stage_id], 44, BROWN)
+	t.position = Vector2(0, 360)
+	t.size = Vector2(720, 70)
+	root.add_child(t)
+	var kb := has_kibori(stage_id)
+	var s := _label("小さな木彫り：見つけた！" if kb else "小さな木彫り：まだ見つけていない……どこかにあるかも？", 28, ACCENT if kb else Color("8a6a5a"))
+	s.position = Vector2(40, 470)
+	s.size = Vector2(640, 90)
+	root.add_child(s)
+	var b := _button("タイトルへ", 32)
+	b.position = Vector2(100, 640)
+	b.pressed.connect(title)
+	root.add_child(b)
