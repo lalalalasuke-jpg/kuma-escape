@@ -11,6 +11,10 @@ func _shot(name: String) -> void:
 	root.get_texture().get_image().save_png("res://build/shots/asa_%s.png" % name)
 
 
+func _hint() -> void:
+	print("HINT ", m.flags.keys(), " -> ", m.stage.hint())
+
+
 func _read_all() -> void:
 	while m.talking():
 		m._talk_next()
@@ -34,20 +38,24 @@ func _initialize() -> void:
 	m.start_stage("asa")
 	await _shot("1_start")
 	_read_all()
+	_hint()
 	_tap(1000, 1100)          # 置き手紙
 	m._talk_next()
 	await _shot("2_note")
 	_read_all()
+	_hint()
 	_tap(2150, 1500)          # 箱（カギなし）
 	_read_all()
 	_tap(350, 880)            # 左のクッション
 	_read_all()
 	await _shot("3_heart")
+	_hint()
 	m._on_item("heart_key")   # 選ぶ
 	await _shot("4_selected")
 	_tap(1950, 1400)          # 箱に使う
 	_read_all()
 	await _shot("5_omocha")
+	_hint()
 	_tap(1100, 1000)          # ねこ
 	m._talk_next()
 	m._talk_next()
@@ -57,6 +65,7 @@ func _initialize() -> void:
 	m._on_back()
 	_tap(540, 530)            # 木彫り
 	_read_all()
+	_hint()
 	_tap(1950, 400)           # ドア
 	_read_all()
 	await _shot("7_clear")
