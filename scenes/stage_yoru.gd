@@ -164,13 +164,13 @@ func decorate(v: String, layer: Control) -> void:
 			layer.add_child(ring)
 			var bgp := ColorRect.new()
 			bgp.color = Color(0.1, 0.06, 0.03, 0.7)
-			bgp.position = Vector2(470, 200)
-			bgp.size = Vector2(230, 120)
+			bgp.position = Vector2(16, 16)
+			bgp.size = Vector2(190, 120)
 			bgp.mouse_filter = Control.MOUSE_FILTER_IGNORE
 			layer.add_child(bgp)
 			readout = m._label("", 26, Color("fff3dc"))
-			readout.position = Vector2(470, 206)
-			readout.size = Vector2(230, 110)
+			readout.position = Vector2(16, 22)
+			readout.size = Vector2(190, 110)
 			layer.add_child(readout)
 			_update_readout()
 
