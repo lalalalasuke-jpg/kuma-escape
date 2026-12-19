@@ -13,6 +13,7 @@ const SC := 720.0 / 2304.0           # 元の絵（2304×1728）→ 画面 の�
 const STAGE_FILES := {
 	"asa": "res://scenes/stage_asa.gd",
 	"hiru": "res://scenes/stage_hiru.gd",
+	"yoru": "res://scenes/stage_yoru.gd",
 }
 # 話すときに絵の右に出す立ち絵
 const CH_FILES := {
@@ -47,6 +48,7 @@ var inv_row: HBoxContainer
 var inv_info: Label
 var tap_catch: Button
 var portrait: TextureRect
+var vreg := Rect2(0, 0, 2304, 1728)   # いまの画面に映している、元の絵の範囲（アップは一部を切り出す）
 
 # 会話
 var talk_q: Array = []
@@ -278,11 +280,37 @@ func _build_stage_ui() -> void:
 func goto_view(v: String) -> void:
 	view = v
 	var info: Dictionary = stage.VIEWS[v]
-	scene_img.texture = _tex(stage.view_bg(v))
+	var tex := _tex(stage.view_bg(v))
+	if info.has("region"):
+		# 部屋の絵の一部を切り出して、アップの画面にする
+		var r: Array = info["region"]
+		vreg = Rect2(r[0], r[1], r[2] - r[0], r[3] - r[1])
+		var at := AtlasTexture.new()
+		at.atlas = tex
+		at.region = vreg
+		scene_img.texture = at
+	else:
+		vreg = Rect2(0, 0, 2304, 1728)
+		scene_img.texture = tex
 	back_btn.visible = info.get("back", "") != ""
 	for c in deco.get_children():
 		c.queue_free()
 	stage.decorate(v, deco)
+
+
+# 元の絵の座標 → 画面（絵の左上が 0,0）の座標
+func to_screen(v: Vector2) -> Vector2:
+	return (v - vreg.position) * (720.0 / vreg.size.x)
+
+
+func to_screen_rect(r: Array) -> Rect2:
+	var a := to_screen(Vector2(r[0], r[1]))
+	var b := to_screen(Vector2(r[2], r[3]))
+	return Rect2(a, b - a)
+
+
+func to_orig(v: Vector2) -> Vector2:
+	return vreg.position + v * (vreg.size.x / 720.0)
 
 
 func _on_back() -> void:
@@ -306,11 +334,18 @@ func _on_hint() -> void:
 
 # 絵をタップしたとき。元の絵の座標にもどして、どこを押したか調べる
 func _on_scene_input(ev: InputEvent) -> void:
-	if not (ev is InputEventMouseButton and ev.pressed and ev.button_index == MOUSE_BUTTON_LEFT):
-		return
 	if talking():
 		return
-	var p: Vector2 = ev.position / SC
+	# ドラッグで回す仕掛け（コーヒーミル・金庫のダイヤル）は、ステージが先に受け取る
+	if ev is InputEventMouse and stage.has_method("on_pointer") and stage.on_pointer(view, ev, to_orig(ev.position)):
+		return
+	if not (ev is InputEventMouseButton and ev.pressed and ev.button_index == MOUSE_BUTTON_LEFT):
+		return
+	tap_at(to_orig(ev.position))
+
+
+# 元の絵の座標 p をタップしたことにして、そこにあるものを調べる（または持ち物を使う）
+func tap_at(p: Vector2) -> void:
 	var hit := ""
 	for s in stage.VIEWS[view]["spots"]:
 		var r: Array = s[1]
