@@ -1,11 +1,11 @@
-; くま紳士の脱出ゲーム（仮題）。週末1本チャレンジ7本目（2026-12-19〜）
+; くま紳士の脱出日和。週末1本チャレンジ7本目（2026-12-19〜）
 ; 朝・昼・晩の3ステージ。土台は前作 kuma-wagashi から。
 
 config_version=5
 
 [application]
 
-config/name="くま紳士の脱出ゲーム（仮）"
+config/name="くま紳士の脱出日和"
 run/main_scene="res://scenes/main.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 

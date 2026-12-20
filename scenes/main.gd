@@ -1,5 +1,5 @@
 extends Node2D
-# くま紳士の脱出ゲーム（仮）の本体。
+# くま紳士の脱出日和の本体。
 # タイトル・ステージの画面（絵・メッセージ・持ち物）・会話・セーブを受け持つ。
 # ステージごとの中身（調べたときのセリフや謎）は scenes/stage_*.gd に書く。
 
@@ -143,7 +143,7 @@ func title() -> void:
 	stage = null
 	Snd.bgm("day")
 	_clear()
-	var t := _label("くま紳士の脱出ゲーム（仮）", 44, BROWN)
+	var t := _label("くま紳士の脱出日和", 44, BROWN)
 	t.position = Vector2(0, 170)
 	t.size = Vector2(720, 70)
 	root.add_child(t)
