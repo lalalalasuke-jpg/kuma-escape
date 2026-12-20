@@ -143,15 +143,31 @@ func title() -> void:
 	stage = null
 	Snd.bgm("day")
 	_clear()
-	var t := _label("くま紳士の脱出日和", 44, BROWN)
-	t.position = Vector2(0, 170)
-	t.size = Vector2(720, 70)
-	root.add_child(t)
-	var sub := _label("朝・昼・晩、どこからでも遊べます", 26, Color("8a6a5a"))
-	sub.position = Vector2(0, 250)
-	sub.size = Vector2(720, 40)
-	root.add_child(sub)
 	var y := 380.0
+	var head := _tex("res://art/title/header.png")   # 表紙の絵（note・itch と同じ。tools/make_cover.py で作る）
+	if head:
+		var h := TextureRect.new()
+		h.texture = head
+		h.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		h.stretch_mode = TextureRect.STRETCH_SCALE
+		h.position = Vector2(0, 100)
+		h.size = Vector2(720, 720.0 * head.get_height() / head.get_width())
+		h.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		root.add_child(h)
+		var sub := _label("朝・昼・晩、どこからでも遊べます", 26, Color("8a6a5a"))
+		sub.position = Vector2(0, h.position.y + h.size.y + 26)
+		sub.size = Vector2(720, 40)
+		root.add_child(sub)
+		y = sub.position.y + 80
+	else:
+		var t := _label("くま紳士の脱出日和", 44, BROWN)
+		t.position = Vector2(0, 170)
+		t.size = Vector2(720, 70)
+		root.add_child(t)
+		var sub := _label("朝・昼・晩、どこからでも遊べます", 26, Color("8a6a5a"))
+		sub.position = Vector2(0, 250)
+		sub.size = Vector2(720, 40)
+		root.add_child(sub)
 	for id in STAGE_ORDER:
 		var mark := "★ " if is_clear(id) else ""
 		var kb := ""
