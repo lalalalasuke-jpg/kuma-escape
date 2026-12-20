@@ -93,7 +93,7 @@ func _draw_kibori(layer: Control) -> void:
 			q.position = Vector2(x0 + i * w, 210)
 			q.size = Vector2(w - 10, 90)
 			layer.add_child(q)
-	var cap: Label = m._label("小さな木彫り　%d／3" % found_count(), 26, m.BROWN)
+	var cap: Label = m._label(Tr.f("小さな木彫り　%d／3", found_count()), 26, m.BROWN)
 	cap.position = Vector2(30, 420)
 	cap.size = Vector2(660, 40)
 	layer.add_child(cap)
@@ -119,7 +119,8 @@ func _draw_phone(layer: Control) -> void:
 	layer.add_child(nm)
 	var y := 128.0
 	for s in ["先日はありがとう。ココアはうまくいったかい？", "お客さんに話したら、ほかにも同じように困っている人がいるみたいだったよ。"]:
-		var h := 88.0 if s.length() < 24 else 150.0
+		var lines := ceili(Tr.t(s).length() / (11.0 if Tr.lang == "ja" else 21.0))
+		var h := 30.0 + 29.0 * lines
 		_panel(layer, Rect2(226, y, 268, h), Color("ffffff"), Color("d8ccb8"), 2, 14)
 		var l: Label = m._label(s, 21)
 		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT

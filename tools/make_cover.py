@@ -57,8 +57,10 @@ def plate(im, lines, x, y=None, pad=35, gap=24, radius=30, border=5):
 ja = plate(fit(1280, 670, 0.5, AY), [("週末1本チャレンジ 7本目", 34, 500), ("くま紳士の", 76, 700), ("脱出日和", 76, 700), ("朝・昼・晩の、3つの脱出ゲーム", 32, 500)], 55).convert("RGB")
 ja.save(OUT / "note-header.png")
 ja.save(ROOT / "art" / "title" / "header.png")
-plate(fit(1280, 670, 0.5, AY), [("Weekend Game Challenge #7", 32, 500), ("The Bear Gentleman's", 54, 700), ("Fine Day for Escaping", 54, 700), ("Three escape rooms: morning, noon, night", 28, 500)], 45) \
-    .convert("RGB").save(OUT / "note-header_en.png")
+en = plate(fit(1280, 670, 0.5, AY), [("Weekend Game Challenge #7", 32, 500), ("The Bear Gentleman's", 54, 700), ("Fine Day for Escaping", 54, 700), ("Three escape rooms: morning, noon, night", 28, 500)], 45) \
+    .convert("RGB")
+en.save(OUT / "note-header_en.png")
+en.save(ROOT / "art" / "title" / "header_en.png")
 plate(fit(630, 500, 0.62, AY), [("くま紳士の", 46, 700), ("脱出日和", 46, 700)], 18, 18, pad=20, gap=12, radius=22, border=4) \
     .convert("RGB").save(OUT / "cover_ja.png")
 plate(fit(630, 500, 0.62, AY), [("The Bear Gentleman's", 32, 700), ("Fine Day for Escaping", 32, 700)], 18, 18, pad=18, gap=10, radius=22, border=4) \

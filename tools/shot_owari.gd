@@ -13,7 +13,7 @@ func _shot(name: String) -> void:
 
 # 会話を、名前に key を含む行が出るまで（なければ最後まで）進める
 func _until(key: String) -> void:
-	while m.talking() and not (key != "" and key in m.msg_text.text):
+	while m.talking() and not (key != "" and key in str(m.talk_q[0][1])):
 		m._talk_next()
 
 
@@ -50,4 +50,5 @@ func _initialize() -> void:
 	m.title()
 	await _shot("title_after")
 	DirAccess.remove_absolute(ProjectSettings.globalize_path("user://test_save.cfg"))
+	print("missing_en: ", Tr.missing.keys())
 	quit()

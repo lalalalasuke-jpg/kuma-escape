@@ -123,7 +123,7 @@ func decorate(v: String, layer: Control) -> void:
 			c.size = Vector2(r[2] - r[0], r[3] - r[1]) * m.SC
 			c.mouse_filter = Control.MOUSE_FILTER_IGNORE
 			layer.add_child(c)
-			var l: Label = m._label(SYMBOLS[dials[i]], 48, Color("3a2414"))
+			var l: Label = m._label(SYMBOLS[dials[i]], 48 if Tr.lang == "ja" else 24, Color("3a2414"))
 			l.position = c.position
 			l.size = c.size
 			l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
@@ -277,7 +277,7 @@ func _tap_hako(id: String) -> void:
 					["ららすけ", "店先……店主さんのお店の、品物のことでしょうか。"],
 				])
 			else:
-				m.say([["", "%sの板が、すっと奥へずれた。" % PANEL_NAMES[i]]])
+				m.say([["", Tr.f("%sの板が、すっと奥へずれた。", PANEL_NAMES[i])]])
 		else:
 			var had := slid.size() > 0
 			slid = []
@@ -286,7 +286,7 @@ func _tap_hako(id: String) -> void:
 			if had:
 				m.say([["", "ガタッ。……ずらした板が、ぜんぶ元にもどってしまった。"], ["ららすけ", "順番がちがったようですな。"]])
 			else:
-				m.say([["ららすけ", "%sの板……少し動きそうですが、びくともしませんな。" % PANEL_NAMES[i]]])
+				m.say([["ららすけ", Tr.f("%sの板……少し動きそうですが、びくともしませんな。", PANEL_NAMES[i])]])
 		return
 	if id == "front":
 		if m.flags.get("dials", false):
@@ -300,7 +300,7 @@ func on_use(v: String, id: String, item: String) -> void:
 		m.flags["saw_dots"] = true
 		var i := int(id.substr(1))
 		m.say([
-			["", "虫めがねでのぞくと、%sの板のすみに、小さな点が%d個彫ってある。" % [PANEL_NAMES[i], DOTS[i]]],
+			["", Tr.f("虫めがねでのぞくと、%sの板のすみに、小さな点が%d個彫ってある。", [PANEL_NAMES[i], DOTS[i]])],
 			["ららすけ", "ほかの板にも、何か彫ってあるかもしれませんな。"] if not m.flags.get("saw_all", false) else ["ららすけ", "点の数……何かの順番でしょうか。"],
 		])
 		m.flags["seen_" + str(i)] = true

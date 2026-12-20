@@ -58,6 +58,9 @@ var talk_cb := Callable()
 
 func _ready() -> void:
 	save.load(save_path)
+	Tr.lang = str(save.get_value("settings", "lang", "ja" if OS.get_locale_language() == "ja" else "en"))
+	if OS.get_environment("KE_LANG") != "":   # テスト用（KE_LANG=en で英語）
+		Tr.lang = OS.get_environment("KE_LANG")
 	ui = CanvasLayer.new()
 	add_child(ui)
 	title()
@@ -80,7 +83,7 @@ func _clear() -> Control:
 
 func _label(s: String, size: int, col := INK) -> Label:
 	var l := Label.new()
-	l.text = s
+	l.text = Tr.t(s)
 	l.add_theme_font_size_override("font_size", size)
 	l.add_theme_color_override("font_color", col)
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -100,7 +103,7 @@ func _sbox(bg: Color, border: Color, w := 3) -> StyleBoxFlat:
 
 func _button(s: String, size := 30, w := 520.0, h := 88.0) -> Button:
 	var b := Button.new()
-	b.text = s
+	b.text = Tr.t(s)
 	b.custom_minimum_size = Vector2(w, h)
 	b.size = Vector2(w, h)
 	b.add_theme_font_size_override("font_size", size)
@@ -144,7 +147,7 @@ func title() -> void:
 	Snd.bgm("day")
 	_clear()
 	var y := 380.0
-	var head := _tex("res://art/title/header.png")   # 表紙の絵（note・itch と同じ。tools/make_cover.py で作る）
+	var head := _tex("res://art/title/header.png" if Tr.lang == "ja" else "res://art/title/header_en.png")   # 表紙の絵（note・itch と同じ。tools/make_cover.py で作る）
 	if head:
 		var h := TextureRect.new()
 		h.texture = head
@@ -173,19 +176,29 @@ func title() -> void:
 		var kb := ""
 		if seen_ending():   # 「1日のおわり」を見たあとは、どのステージの木彫りがまだかわかるように
 			kb = "　木彫り：○" if has_kibori(id) else "　木彫り：？"
-		var b := _button(mark + STAGE_NAMES[id] + kb, 32, 560, 110)
+		var b := _button(mark + Tr.t(STAGE_NAMES[id]) + Tr.t(kb), 32 if Tr.lang == "ja" else 28, 560, 110)
 		b.position = Vector2(80, y)
 		if STAGE_FILES.has(id):
 			b.pressed.connect(start_stage.bind(id))
 		else:
 			b.disabled = true
-			b.text = STAGE_NAMES[id] + "（じゅんびちゅう）"
+			b.text = Tr.t(STAGE_NAMES[id]) + Tr.t("（じゅんびちゅう）")
 		root.add_child(b)
 		y += 140
 	var all_clear := STAGE_ORDER.all(func(i): return is_clear(i))
 	var e := _button("1日のおわり" if all_clear else "？？？（3つクリアで見られます）", 28, 560, 90)
 	e.position = Vector2(80, y + 20)
 	e.disabled = not all_clear
+	# ことばの切り替え
+	var lg := _button("English" if Tr.lang == "ja" else "日本語", 24, 150, 60)
+	lg.position = Vector2(550, 20)
+	lg.pressed.connect(func():
+		Snd.sfx("click")
+		Tr.lang = "en" if Tr.lang == "ja" else "ja"
+		save.set_value("settings", "lang", Tr.lang)
+		_save()
+		title())
+	root.add_child(lg)
 	e.pressed.connect(start_stage.bind("owari"))
 	root.add_child(e)
 
@@ -411,8 +424,8 @@ func talking() -> bool:
 
 func _show_line() -> void:
 	var l: Array = talk_q[0]
-	msg_name.text = l[0]
-	msg_text.text = l[1]
+	msg_name.text = Tr.t(l[0])
+	msg_text.text = Tr.t(l[1])
 	msg_mark.visible = true
 	if CH_FILES.has(l[0]):
 		portrait.texture = _tex(CH_FILES[l[0]])
@@ -489,7 +502,7 @@ func _refresh_inv() -> void:
 			b.add_theme_stylebox_override("disabled", _sbox(Color("f6eedd"), Color("ddd0bb")))
 		inv_row.add_child(b)
 	if selected != "":
-		inv_info.text = "%s を選んでいます。使いたいところをタップ（もう一度押すと調べる）" % stage.ITEMS[selected]["name"]
+		inv_info.text = Tr.f("%s を選んでいます。使いたいところをタップ（もう一度押すと調べる）", stage.ITEMS[selected]["name"])
 	else:
 		inv_info.text = ""
 
@@ -517,7 +530,7 @@ func clear_stage() -> void:
 	_save()
 	Snd.sfx("jingle")
 	_clear()
-	var t := _label("%s　クリア！" % STAGE_NAMES[stage_id], 44, BROWN)
+	var t := _label(Tr.f("%s　クリア！", STAGE_NAMES[stage_id]), 44 if Tr.lang == "ja" else 36, BROWN)
 	t.position = Vector2(0, 360)
 	t.size = Vector2(720, 70)
 	root.add_child(t)
@@ -551,7 +564,7 @@ func finish_ending() -> void:
 	for id in ["asa", "hiru", "yoru"]:
 		if has_kibori(id):
 			n += 1
-	var k := _label("小さな木彫り　%d／3" % n + ("" if n == 3 else "\nタイトルで、どのステージにまだ隠れているか見られます"), 26, ACCENT)
+	var k := _label(Tr.f("小さな木彫り　%d／3", n) + ("" if n == 3 else Tr.t("\nタイトルで、どのステージにまだ隠れているか見られます")), 26, ACCENT)
 	k.position = Vector2(40, 540)
 	k.size = Vector2(640, 100)
 	root.add_child(k)

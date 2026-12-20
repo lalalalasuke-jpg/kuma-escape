@@ -177,7 +177,7 @@ func decorate(v: String, layer: Control) -> void:
 
 func _update_readout() -> void:
 	if readout and ring:
-		readout.text = "▼の数字\n%d" % ring.top_number()
+		readout.text = Tr.f("▼の数字\n%d", ring.top_number())
 
 
 func start() -> void:

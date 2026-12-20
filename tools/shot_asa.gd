@@ -71,4 +71,5 @@ func _initialize() -> void:
 	_read_all()
 	await _shot("7_clear")
 	print("flags=", m.flags, " items=", m.items)
+	print("missing_en: ", Tr.missing.keys())
 	quit()

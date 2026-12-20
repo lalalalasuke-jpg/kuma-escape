@@ -1,0 +1,933 @@
+# くま紳士の脱出日和 英訳（tools/en_build.py が作る。直すときは tools/en_data.py を）
+ja: 店主
+en: Shopkeeper
+
+ja: マスター
+en: Master
+
+ja: 妹ぐま
+en: Little Sis
+
+ja: 朝・お家
+en: Morning: Home
+
+ja: 昼・骨董市
+en: Noon: Antique Fair
+
+ja: 晩・閉店後の喫茶店
+en: Night: The Closed Cafe
+
+ja: 1日のおわり
+en: End of the Day
+
+ja: 朝・昼・晩、どこからでも遊べます
+en: Morning, noon, night: play in any order
+
+ja: くま紳士の脱出日和
+en: The Bear Gentleman's Fine Day for Escaping
+
+ja: 　木彫り：○
+en:   Carving: ○
+
+ja: 　木彫り：？
+en:   Carving: ?
+
+ja: （じゅんびちゅう）
+en:  (coming soon)
+
+ja: ？？？（3つクリアで見られます）
+en: ??? (clear all 3 to unlock)
+
+ja: タイトル
+en: Title
+
+ja: ← もどる
+en: ← Back
+
+ja: 持ち物
+en: Items
+
+ja: %s を選んでいます。使いたいところをタップ（もう一度押すと調べる）
+en: %s selected. Tap where to use it (press it again to examine).
+
+ja: %s　クリア！
+en: %s  Cleared!
+
+ja: 小さな木彫り：見つけた！
+en: Tiny carving: found!
+
+ja: 小さな木彫り：まだ見つけていない……どこかにあるかも？
+en: Tiny carving: not found yet... maybe it's hiding somewhere?
+
+ja: タイトルへ
+en: Back to Title
+
+ja: おしまい
+en: The End
+
+ja: くま紳士の1日に、おつきあいいただき\nありがとうございました
+en: Thank you for spending the day\nwith the bear gentleman.
+
+ja: 小さな木彫り　%d／3
+en: Tiny carvings  %d/3
+
+ja: \nタイトルで、どのステージにまだ隠れているか見られます
+en: \nThe title screen shows which stages still hide one.
+
+ja: ヒント
+en: Hint
+
+ja: ハートの小さなカギ
+en: Little Heart Key
+
+ja: 玄関のカギ
+en: Front Door Key
+
+ja: とくに何もなさそうですな。
+en: Nothing in particular here, it seems.
+
+ja: ふむ……ここではないようですな。
+en: Hmm... not here, it seems.
+
+ja: 床はぴかぴか。昨日みがいたばかりですぞ。
+en: The floor is spotless. I polished it only yesterday.
+
+ja: お休みの朝。今日は、神社の骨董市の日。
+en: A morning off. Today is the antique fair at the shrine.
+
+ja: ららすけ
+en: Lalasuke
+
+ja: さて、そろそろ出かけるとしましょうか。……おや？
+en: Well then, time to be off. ...Hm?
+
+ja: 玄関のカギが、いつもの場所にありませんな。
+en: The front door key isn't in its usual spot.
+
+ja: テーブルの上に、なにやら紙が……。
+en: There's a piece of paper on the table...
+
+ja: （気になるところをタップして調べてみよう）
+en: (Tap anything that catches your eye to examine it.)
+
+ja: まずは、テーブルの上の紙を読んでみましょうか。
+en: First, let me read that paper on the table.
+
+ja: 「いつもすわる席」……わたくしの指定席は、ソファのひじかけの横ですな。クッションを調べてみましょう。
+en: "The seat you always sit in"... My spot is by the sofa's armrest. Let me check the cushion.
+
+ja: ハートのカギ穴といえば、妹のおもちゃ箱。持ち物からカギを選んで、箱に使ってみましょう。
+en: A heart-shaped keyhole... that's my sister's toy box. I'll pick the key from my items and use it on the box.
+
+ja: おもちゃ箱の中を、よく見てみましょうか。
+en: Let me take a good look inside the toy box.
+
+ja: 玄関のカギは手に入れました。あとは玄関のドアへ！
+en: I have the front door key. Now, to the front door!
+
+ja: （
+en: (
+
+ja: ）
+en: )
+
+ja: 妹の字で、こう書いてある。
+en: It's in my sister's handwriting.
+
+ja: 置き手紙
+en: Note
+
+ja: 「お兄ちゃんへ　カギは　あずかったよ。\nヒント：お兄ちゃんが　いつもすわる席」
+en: "Dear big brother, I'm keeping your key.\nHint: the seat you always sit in."
+
+ja: まったく、あの子は……。わたくしがいつも座る席、ですか。
+en: Honestly, that girl... The seat I always sit in, hm?
+
+ja: わたくしの指定席。ひじかけの横が落ち着くのです。
+en: My reserved seat. The spot by the armrest is so relaxing.
+
+ja: いつもわたくしが座る、ひじかけの横の席……。
+en: The seat by the armrest, where I always sit...
+
+ja: クッションをどけると、小さなカギが出てきた。
+en: Under the cushion was a little key.
+
+ja: 「ハートの小さなカギ」を手に入れた。
+en: Got the "Little Heart Key".
+
+ja: 玄関のカギ……ではありませんな。ハートの形とは、かわいらしい。
+en: Not the front door key... A heart shape, how adorable.
+
+ja: ふかふか。……この下には、何もないようですな。
+en: Nice and fluffy. ...Nothing under this one.
+
+ja: 毎朝ここで紅茶を飲むのが、わたくしの日課ですぞ。
+en: Tea here every morning is my daily ritual.
+
+ja: 低いテーブル。紅茶のカップを置くのにちょうどいいのです。
+en: A low table. Just right for a teacup.
+
+ja: 妹のお気に入りのラグですな。ここでよく昼寝をしております。
+en: My sister's favorite rug. She often naps here.
+
+ja: いいお天気。骨董市日和ですな。
+en: Lovely weather. A fine day for the antique fair.
+
+ja: カーテンのうしろ……かくれんぼの定番ですが、カギはありませんな。
+en: Behind the curtain... a classic hiding spot, but no key.
+
+ja: 毎朝の水やりは欠かしませんぞ。
+en: I never miss my morning watering.
+
+ja: おだやかな丘の絵。ながめていると落ち着きますな。
+en: A painting of gentle hills. Very calming.
+
+ja: 8時すぎ……骨董市は、もう始まっておりますな。
+en: Past eight... the fair has already started.
+
+ja: 帽子かけ。……帽子は、ちゃんとかぶっておりますぞ。
+en: The hat stand. ...I'm already wearing my hat, thank you.
+
+ja: ハートのカギ穴……さっきのカギが合いそうですな。
+en: A heart-shaped keyhole... that key should fit.
+
+ja: （下の持ち物から「ハートの小さなカギ」を選んで、もう一度おもちゃ箱をタップしてみよう）
+en: (Select the "Little Heart Key" from your items below, then tap the toy box again.)
+
+ja: ハートの形のカギ穴……妹のおもちゃ箱ですな。カギがかかっておりますぞ。
+en: A heart-shaped keyhole... my sister's toy box. It's locked.
+
+ja: カギはここに。……おみやげ、ですか。
+en: So the key was here. ...A souvenir, hm?
+
+ja: では、行ってまいります。
+en: Well then, I'm off.
+
+ja: 玄関のカギがないと、出かけられませんな。
+en: I can't go out without the front door key.
+
+ja: おや、窓辺に小さな木彫りが……。
+en: Oh? A tiny wooden carving on the windowsill...
+
+ja: 妹にそっくりですな。いつのまに、こんなものが。
+en: It looks just like my sister. When did this get here?
+
+ja: 「小さな妹ぐまの木彫り」を見つけた。
+en: Found a "Tiny Little Sis Carving".
+
+ja: ねこのぬいぐるみ。妹のいちばんのお気に入りですな。
+en: A stuffed cat. My sister's very favorite.
+
+ja: ねこのぬいぐるみが、玄関のカギを大事そうに抱っこしていた。
+en: The stuffed cat was hugging the front door key tightly.
+
+ja: 「玄関のカギ」を手に入れた。
+en: Got the "Front Door Key".
+
+ja: カギに、小さなメモがついている。
+en: There's a little note tied to the key.
+
+ja: メモ
+en: Note
+
+ja: 「おみやげ　よろしくね」
+en: "Bring me a souvenir, OK?"
+
+ja: ……やれやれ。ちゃっかりしておりますな。
+en: ...Oh my. She certainly knows what she wants.
+
+ja: しましまのボール。小さいころ、よく転がして遊んでやったものです。
+en: A striped ball. I used to roll it to her when she was little.
+
+ja: 木の汽車。……車輪がひとつ、取れかけておりますな。あとで直してやりましょう。
+en: A wooden train. ...One wheel is coming loose. I'll fix it later.
+
+ja: 星の絵本。毎晩読んでとせがまれた、思い出の一冊ですな。
+en: The star picture book. She begged me to read it every night.
+
+ja: 森の絵本。……しおりが、いちばん最後のページにはさんでありますな。
+en: The forest picture book. ...The bookmark is on the very last page.
+
+ja: 積み木。お城を作るのが得意なのですぞ、妹は。
+en: Building blocks. My sister is quite the castle builder.
+
+ja: ふたの裏まで、ていねいな作りのおもちゃ箱ですな。
+en: A carefully made toy box, right down to the inside of the lid.
+
+ja: カチャリ。おもちゃ箱が開いた。
+en: Click. The toy box opened.
+
+ja: ここでは使えなさそうですな。
+en: That doesn't seem to work here.
+
+ja: ハートの形の、小さなカギ。妹のものですな。
+en: A little heart-shaped key. My sister's.
+
+ja: 玄関のカギ。メモには「おみやげ　よろしくね」。
+en: The front door key. The note says, "Bring me a souvenir, OK?"
+
+ja: 店主さん
+en: Shopkeeper
+
+ja: 虫めがね
+en: Magnifying Glass
+
+ja: 古い小さなカギ
+en: Old Little Key
+
+ja: 左
+en: left
+
+ja: まん中
+en: middle
+
+ja: 右
+en: right
+
+ja: 風
+en: Wind
+
+ja: 月
+en: Moon
+
+ja: 花
+en: Flower
+
+ja: 鳥
+en: Bird
+
+ja: いい骨董は、すみっこに眠っているものですが……ここではないようですな。
+en: Good antiques sleep in corners... but not this one, it seems.
+
+ja: ふむ。ここには何もありませんな。
+en: Hmm. Nothing here.
+
+ja: 神社の境内の骨董市。今日もいろんなお店が並んでいる。
+en: The antique fair on the shrine grounds. All sorts of stalls are lined up today.
+
+ja: ほう……このお店は、なかなかの品ぞろえですな。
+en: Oh ho... this stall has quite a selection.
+
+ja: いらっしゃい。お目が高い。……おや、その箱が気になりますかな？
+en: Welcome. You have a fine eye. ...Oh, that box caught your interest?
+
+ja: この寄木細工の箱ですか。見事なものですな。
+en: This marquetry box? It's splendid.
+
+ja: それは、からくり箱。仕掛けを解かないと、ふたが開かないのです。
+en: That's a puzzle box. The lid won't open until you solve its tricks.
+
+ja: どなたも開けられなくてねえ。……もし開けられたら、お代はいりませんよ。
+en: Nobody has managed to open it. ...If you can, it's yours for free.
+
+ja: ほう。紳士として、その挑戦、受けて立ちましょう。
+en: Oh ho. As a gentleman, I accept the challenge.
+
+ja: （箱や、まわりの品物を調べてみよう。困ったら「店主さん」に聞いてみよう）
+en: (Examine the box and the goods around it. If you're stuck, ask the "Shopkeeper".)
+
+ja: 見事、見事。箱の中身も、どうぞ見てやってください。
+en: Splendid, splendid. Please, have a look at what's inside.
+
+ja: 「店先に　ならぶ順に」……わたしの店先の品物を、左から順に見てごらんなさい。それぞれの絵の主役は、なんでしょうな。
+en: "In the order they line the shopfront"... Look at my wares from left to right. What's the star of each picture?
+
+ja: からくり箱は、まず「よく見る」ことが大事でしてな。
+en: With puzzle boxes, the key is to look closely first.
+
+ja: よかったら、この虫めがねをお使いなさい。
+en: Here, feel free to use this magnifying glass.
+
+ja: 「虫めがね」を借りた。
+en: Borrowed the "Magnifying Glass".
+
+ja: 持ち物の虫めがねを選んで、ふたの板を見てごらんなさい。何か彫ってありませんかな？
+en: Select the magnifying glass from your items and look at the lid panels. Is anything carved there?
+
+ja: ふたの板は、ずらす順番が大事。点の少ない板から順に、ですよ。まちがえると、元にもどってしまいます。
+en: The order you slide the panels matters. Start with the one with the fewest dots. Get it wrong and they all reset.
+
+ja: ふたに板が3枚。前の面には、ななめの帯のもよう……。さて、どこから手をつけましょうか。
+en: Three panels on the lid, and a diagonal band pattern on the front... Now, where to begin?
+
+ja: 店主さんの虫めがねは、お借りしておりますぞ。
+en: I'm already borrowing the shopkeeper's magnifying glass.
+
+ja: 月の掛け軸。雲のあいだの満月が、なんとも風流ですな。
+en: A hanging scroll of the moon. The full moon among the clouds is so elegant.
+
+ja: 茶わん。ぐるりと花の絵つけ……桜でしょうか。
+en: A tea bowl, painted all around with flowers... cherry blossoms, perhaps.
+
+ja: 扇子。桜の枝にとまった小鳥……主役は、この小鳥ですな。
+en: A folding fan. A little bird on a cherry branch... the bird is the star here.
+
+ja: 古い置き時計。まだ元気に動いておりますな。
+en: An old table clock. Still ticking cheerfully.
+
+ja: どっしりした壺。……わたくしには、少し大きすぎますな。
+en: A hefty jar. ...A bit too big for me.
+
+ja: とっくり。紅茶を入れたら……いや、合いませんな。
+en: A sake flask. Fill it with tea... no, that wouldn't suit.
+
+ja: 小さな壺。手のひらにちょうどいい大きさですな。
+en: A small jar. Just the right size for a paw.
+
+ja: 石どうろう。夜になると、灯りがともるのでしょうな。
+en: A stone lantern. I imagine it glows at night.
+
+ja: 奥にも石どうろう。参道にずらりと並んでおりますな。
+en: More stone lanterns in the back, lining the shrine path.
+
+ja: 立派な鳥居。骨董市の前に、お参りもしてまいりました。
+en: A grand torii gate. I paid my respects before the fair.
+
+ja: 古い木の台。この台も、売り物なのでしょうか……。
+en: An old wooden stand. Is this for sale too...?
+
+ja: おや、石どうろうの足もとに、小さな木彫りが……。
+en: Oh? A tiny wooden carving at the foot of the lantern...
+
+ja: 店主さんにそっくりですな。売り物……ではなさそうですが。
+en: It looks just like the shopkeeper. Not for sale... I presume.
+
+ja: 「小さな店主さんの木彫り」を見つけた。
+en: Found a "Tiny Shopkeeper Carving".
+
+ja: 店主さんの虫めがね……。
+en: The shopkeeper's magnifying glass...
+
+ja: どうぞ、お使いなさい。からくり箱は、まず「よく見る」ことが大事ですよ。
+en: Go ahead, use it. With puzzle boxes, looking closely comes first.
+
+ja: 箱は開きました。中身はいただきましたぞ。
+en: The box is open, and I have what was inside.
+
+ja: この板は、もうずらしてありますな。
+en: This panel has already been slid.
+
+ja: 3枚目の板をずらすと、カタン、と音がして、前の面の板が外れた。
+en: As the third panel slid, something clacked, and the front panel came loose.
+
+ja: 中から、丸いダイヤルが3つ出てきた。
+en: Behind it were three round dials.
+
+ja: ダイヤルの上に、小さな字が彫ってある。「店先に　ならぶ順に」
+en: Tiny words are carved above the dials: "In the order they line the shopfront".
+
+ja: 店先……店主さんのお店の、品物のことでしょうか。
+en: The shopfront... the goods at the shopkeeper's stall, perhaps?
+
+ja: %sの板が、すっと奥へずれた。
+en: The %s panel slid smoothly back.
+
+ja: ガタッ。……ずらした板が、ぜんぶ元にもどってしまった。
+en: Clunk. ...All the panels slid back into place.
+
+ja: 順番がちがったようですな。
+en: Wrong order, it seems.
+
+ja: %sの板……少し動きそうですが、びくともしませんな。
+en: The %s panel... it feels like it might move, but it won't budge.
+
+ja: 「店先に　ならぶ順に」……ダイヤルをタップして、絵を合わせてみましょう。
+en: "In the order they line the shopfront"... Let me tap the dials and match the pictures.
+
+ja: ななめの帯のもよう。……前の面は、びくともしませんな。
+en: A diagonal band pattern. ...The front won't budge.
+
+ja: 虫めがねでのぞくと、%sの板のすみに、小さな点が%d個彫ってある。
+en: Through the magnifying glass: the %s panel has %d tiny dots carved in its corner.
+
+ja: ほかの板にも、何か彫ってあるかもしれませんな。
+en: The other panels may have something carved too.
+
+ja: 点の数……何かの順番でしょうか。
+en: The number of dots... some kind of order?
+
+ja: 虫めがねで見ても、ここには何も彫っていないようですな。
+en: Even through the glass, nothing seems carved here.
+
+ja: 虫めがねで見ると……ふむ、見事な品ですな。でも、からくり箱とは関係なさそうです。
+en: Through the glass... hmm, a splendid piece. But nothing to do with the puzzle box.
+
+ja: 月・花・鳥。3つのダイヤルがそろうと、カチリ、と音がした。
+en: Moon, Flower, Bird. As the three dials lined up, there was a click.
+
+ja: ふたが、ゆっくり持ち上がった！
+en: The lid slowly rose!
+
+ja: 開きましたぞ！　中には……古い小さなカギと……
+en: It's open! Inside... an old little key, and...
+
+ja: ……わたくしにそっくりな、木彫りのくま？
+en: ...a wooden bear that looks exactly like me?
+
+ja: 「古い小さなカギ」を手に入れた。
+en: Got the "Old Little Key".
+
+ja: おやおや、見事なものです。何年も、だれも開けられなかったのに。
+en: My, my, impressive. Nobody could open it for years.
+
+ja: その箱は、何年か前に、あるお客さんが手放していったものでしてな。
+en: Some years ago, a customer parted with that box.
+
+ja: 約束どおり、お代はけっこう。中身ごと、どうぞお持ちください。
+en: As promised, it's free. Please take it, contents and all.
+
+ja: これはありがたい。……木彫りは、箱にしまっておきましょう。
+en: Most kind. ...I'll keep the carving in the box.
+
+ja: それにしても、このカギ。いったい、どこのカギなのでしょうな。
+en: Still, this key... I wonder what it opens.
+
+ja: 店主さんの虫めがね。選んでから、調べたいところをタップしてみましょう。
+en: The shopkeeper's magnifying glass. Select it, then tap what you want to inspect.
+
+ja: 古い小さなカギ。持ち手に、ひつじのような模様が彫ってありますな。
+en: An old little key. Its handle is carved with something like a sheep.
+
+ja: ？
+en: ?
+
+ja: 喫茶店のマスター
+en: Cafe Master
+
+ja: 先日はありがとう。ココアはうまくいったかい？
+en: Thanks for the other day. Did the cocoa turn out well?
+
+ja: お客さんに話したら、ほかにも同じように困っている人がいるみたいだったよ。
+en: I told my customers about it, and it seems others have the same kind of trouble.
+
+ja: 夜。骨董市と喫茶店をめぐって、くま紳士はお家に帰ってきた。
+en: Night. After the antique fair and the cafe, the bear gentleman came home.
+
+ja: おかえり、お兄ちゃん！　おみやげは？
+en: Welcome home, big brother! Where's my souvenir?
+
+ja: おみやげ……。
+en: Souvenir...
+
+ja: （……しまった。すっかり忘れていましたな）
+en: (...Oh dear. I completely forgot.)
+
+ja: ……もしかして、忘れたの？
+en: ...Did you forget?
+
+ja: い、いえいえ。とっておきがありますぞ。
+en: N-no, no. I have something special.
+
+ja: 今夜は、秘密のレシピのココアをいれてさしあげましょう。
+en: Tonight, I shall make you cocoa from a secret recipe.
+
+ja: ひみつのレシピ？
+en: A secret recipe?
+
+ja: ええ。喫茶店のマスターの、とっておきです。
+en: Indeed. The cafe master's very own.
+
+ja: （コトコト……）
+en: (Simmer, simmer...)
+
+ja: 「お砂糖は多めに」……と。ふむ、良い香りですな。
+en: "Plenty of sugar"... there. Mm, smells wonderful.
+
+ja: おまたせしました。……おや？
+en: Here you are. ...Hm?
+
+ja: ねえねえ、この箱なあに？
+en: Hey, what's this box?
+
+ja: 骨董市のからくり箱ですな。それを開けるのは大変ですぞ。わたくしも、ずいぶん苦労して——
+en: A puzzle box from the antique fair. Opening it is no easy task. Even I had quite a struggle...
+
+ja: 開いた。
+en: Opened it.
+
+ja: …………えっ。
+en: ...........What.
+
+ja: 中に、くまさんが入ってる！　お兄ちゃんにそっくり！
+en: There's a bear inside! It looks just like you!
+
+ja: ああ、それは骨董市の箱に入っていた木彫りで……。
+en: Ah, that's the carving that was in the box...
+
+ja: これ、貰っていい？
+en: Can I have it?
+
+ja: ……ふふ。では、それがおみやげ、ということにしておきましょうか。
+en: ...Heh. Then let's call that your souvenir.
+
+ja: やったぁ！
+en: Yay!
+
+ja: それにしても、よくできた木彫りですな……。
+en: It really is a well-made carving...
+
+ja: ……そういえば今日、どこかで同じような木彫りを見たような……？
+en: ...Come to think of it, didn't I see carvings like this somewhere today...?
+
+ja: （3つのステージのどこかに、小さな木彫りが隠れているかも）
+en: (Tiny carvings may be hiding somewhere in the three stages.)
+
+ja: おや？　ポケットに何か……？
+en: Hm? Something in my pocket...?
+
+ja: 今日出会った方々が、みんなそろいましたな。
+en: Everyone I met today, all together.
+
+ja: ……ふふ。にぎやかな1日でした。
+en: ...Heh. What a lively day it was.
+
+ja: 今日出会った方々の木彫りですな。
+en: Carvings of the folks I met today.
+
+ja: ……ほかにも、どこかに隠れていたような？
+en: ...Were there more hiding somewhere?
+
+ja: ——後日。
+en: —Some days later.
+
+ja: 喫茶店のマスターから、メッセージが届いた。
+en: A message arrived from the cafe master.
+
+ja: ……ほう。開かずの戸棚や金庫で困っている方が、ほかにも……。
+en: ...Oh ho. Others troubled by cupboards and safes that won't open...
+
+ja: これはまた、腕が鳴りますな。
+en: Now that is a challenge I can't resist.
+
+ja: マッチ
+en: Matches
+
+ja: 歯車のようなもの
+en: Gear-like Thing
+
+ja: ゼンマイ巻き
+en: Winding Key
+
+ja: 時計の中のメモ
+en: Note from the Clock
+
+ja: コーヒーの香りが残っておりますな……。いや、ここには何もありません。
+en: The scent of coffee lingers... but nothing here.
+
+ja: ふむ。ここではないようですな。
+en: Hmm. Not here, it seems.
+
+ja: 開店の日\n4月12日
+en: Opening Day\nApril 12
+
+ja: ▼の数字\n%d
+en: At ▼\n%d
+
+ja: その日の夜。閉店後の喫茶店。
+en: That night. The cafe, after closing.
+
+ja: ららすけさん、閉店後に来てもらってごめんね。
+en: Lalasuke, sorry to have you come by after closing.
+
+ja: いえいえ。……おや、ずいぶん暗いですな。
+en: Not at all. ...My, it's quite dark.
+
+ja: さっきから電気がつかなくてね。奥でブレーカーを見てくるよ。
+en: The lights went out a while ago. I'll go check the breaker in the back.
+
+ja: カウンターの引き出しにマッチがあるから、ランプをつけておいてくれるかな。
+en: There are matches in the counter drawer. Could you light the lamp?
+
+ja: マスターは奥へ行ってしまった。
+en: The master went into the back.
+
+ja: （持ち物には、昼に骨董市で手に入れた「古い小さなカギ」がある）
+en: (Your items include the "Old Little Key" from the antique fair at noon.)
+
+ja: カウンターの正面の引き出しに、マッチがあるはずだよ。
+en: The matches should be in the drawer on the front of the counter.
+
+ja: マッチを持ち物から選んで、カウンターの左のランプに使ってみて。
+en: Select the matches from your items and use them on the lamp left of the counter.
+
+ja: そこのコーヒーミル、最近は使ってないんだけど……昔は、よくハンドルをぐるぐる回したなあ。
+en: That coffee mill... I don't use it lately, but I used to turn that handle round and round.
+
+ja: ミルの下の小さな引き出し、何か入ってない？
+en: Is there anything in the little drawer under the mill?
+
+ja: 持ち物の「歯車のようなもの」、もう一度押して、よく調べてみたら？
+en: That "Gear-like Thing" in your items... press it again and examine it closely?
+
+ja: 柱時計はね、横の歯車の真ん中に、ゼンマイ巻きをさして巻くんだよ。
+en: You wind the grandfather clock by putting a winding key in the middle of the gear on its side.
+
+ja: 時計が動いたなら、振り子の扉の中を見てごらん。
+en: If the clock is running, look inside the pendulum door.
+
+ja: 開店の日かあ。壁の写真、あれは開店の日に撮ったんだよ。裏に何か書いたような……。
+en: Opening day, huh. That photo on the wall was taken on opening day. I think I wrote something on the back...
+
+ja: 金庫のダイヤルは、まず時計まわり（右）に回して最初の数字、次に反時計まわり（左）に回して次の数字に合わせるんだ。
+en: With a safe dial, turn clockwise (right) to the first number, then counterclockwise (left) to the next.
+
+ja: ダイヤルは開いたみたいだね。あとはカギ穴……ららすけさん、何か持ってない？
+en: Looks like the dial's done. Now the keyhole... Lalasuke, do you have anything?
+
+ja: 暗くて、よく見えませんな。
+en: Too dark to see well.
+
+ja: 開店のころの、お店の写真……。額の裏に、何か書いてありますな。
+en: A photo of the cafe when it opened... Something is written on the back of the frame.
+
+ja: 額の裏には「開店の日　4月12日」と書いてある。
+en: The back of the frame says, "Opening Day: April 12".
+
+ja: お店の前の、小さな建物。今と、ほとんど変わりませんな。
+en: The little building out front. It's hardly changed at all.
+
+ja: 引き出しの中は、もう空っぽですな。
+en: The drawer is empty now.
+
+ja: 手さぐりで引き出しを開けると、小さな箱が入っていた。
+en: Feeling around, I opened the drawer and found a small box.
+
+ja: 「マッチ」を手に入れた。
+en: Got the "Matches".
+
+ja: オイルランプ。火をつけるものがあれば……。
+en: An oil lamp. If only I had something to light it...
+
+ja: 外は星空。月明かりだけでは、お店の中は見えませんな。
+en: Starry skies outside. Moonlight alone won't light the cafe.
+
+ja: 暗くて、よく見えませんな。まずは明かりを……。
+en: Too dark to see. Light first...
+
+ja: おや、棚のすみに、小さな木彫りが……。
+en: Oh? A tiny wooden carving in the corner of the shelf...
+
+ja: マスターにそっくりですな。コーヒーカップまで持って。
+en: It looks just like the master. Even holding a coffee cup.
+
+ja: 「小さなマスターの木彫り」を見つけた。
+en: Found a "Tiny Master Carving".
+
+ja: ランプのあかり。電気より、こちらのほうが落ち着きますな。
+en: Lamplight. Cozier than electric light, I'd say.
+
+ja: マッチが入っていた引き出し。もう空っぽですな。
+en: The drawer that held the matches. Empty now.
+
+ja: 手回しのコーヒーミル。ハンドルを、ぐるぐる回せそうですな。
+en: A hand-cranked coffee mill. Looks like the handle turns round and round.
+
+ja: （絵の上を、指で円をかくようにぐるぐるなぞってみよう）
+en: (Trace circles over the picture with your finger.)
+
+ja: 柱時計。振り子が止まっておりますな。
+en: A grandfather clock. The pendulum has stopped.
+
+ja: 古い写真。小さな建物が写っておりますな。
+en: An old photo of a small building.
+
+ja: おまたせ。ブレーカーは、まだだめみたい。……あ、明るくなったね、ありがとう。
+en: Sorry to keep you. The breaker's still no good. ...Oh, it's brighter. Thank you.
+
+ja: 今日来てもらったのはね、その戸棚のことなんだ。
+en: The reason I asked you here is that cupboard.
+
+ja: お店を始めたころから使ってるんだけど、ダイヤルの番号を忘れちゃって。カギもなくしちゃって、もう何年も開けてないんだよ。
+en: I've used it since I opened the cafe, but I forgot the dial combination. I lost the key, too, so it's been shut for years.
+
+ja: 番号は、たしか柱時計の中にメモしておいたはずなんだけど……時計も止まったきりでね。
+en: I'm sure I left the number on a note inside the grandfather clock... but the clock stopped long ago.
+
+ja: ふむ。おまかせください。今日のわたくしは、冴えておりますぞ。
+en: Hmm. Leave it to me. I'm in fine form today.
+
+ja: レジスター。今日のお店は、にぎわったのでしょうか。
+en: The register. I wonder if it was a busy day.
+
+ja: ショーケースのマフィン。……いえ、閉店後につまみ食いは、紳士のすることではありません。
+en: Muffins in the case. ...No, sneaking a snack after closing is not what a gentleman does.
+
+ja: お店の入り口。外は、すっかり夜ですな。
+en: The cafe entrance. It's fully night outside.
+
+ja: 星がきれいな夜ですな。
+en: What a starry night.
+
+ja: コーヒー豆や紅茶の缶がずらり。どれも、マスターのこだわりの品ですな。
+en: Rows of coffee beans and tea tins. All carefully chosen by the master.
+
+ja: 天井のランプ。電気がつかないと、さびしいものですな。
+en: The ceiling lamp. A little lonely without power.
+
+ja: いつも座るカウンター。夜に来ると、また違ったおもむきですな。
+en: The counter where I always sit. It has a different charm at night.
+
+ja: ミルの小さな引き出し。……空っぽですな。
+en: The mill's little drawer. ...Empty.
+
+ja: 引き出しの中には、コーヒーの粉が少し残っておりますな。
+en: A little coffee grounds remain in the drawer.
+
+ja: 引き出しを開けると、金色の小さなものが入っていた。
+en: Opening the drawer revealed something small and golden.
+
+ja: 「歯車のようなもの」を手に入れた。
+en: Got the "Gear-like Thing".
+
+ja: 歯車……にしては、真ん中に棒がくっついておりますな。
+en: A gear... though there's a rod stuck in the middle.
+
+ja: コーヒーミル。ハンドルは、もう軽く回りますな。
+en: The coffee mill. The handle turns easily now.
+
+ja: ランプのあかりで、手もとがよく見えますな。
+en: With the lamplight, I can see what I'm doing.
+
+ja: ゼンマイを巻きました。チクタク、いい音ですな。
+en: I've wound it. Tick-tock, a lovely sound.
+
+ja: 横に歯車のような金具。真ん中に、小さな穴がありますな。
+en: A gear-like fitting on the side, with a small hole in the middle.
+
+ja: 振り子の扉。……カギがかかっているのか、開きませんな。
+en: The pendulum door. ...Locked, perhaps. It won't open.
+
+ja: 振り子の扉の中に、折りたたんだメモがはさまっていた。
+en: A folded note was tucked inside the pendulum door.
+
+ja: 「戸棚の番号は、開店の日。\n時計まわり（右）で『月』、\n反時計まわり（左）で『日』」
+en: "The cupboard number is opening day.\nClockwise (right) to the 'month',\ncounterclockwise (left) to the 'day'."
+
+ja: 開店の日……。マスターのお店の、ですな。
+en: Opening day... of the master's cafe, surely.
+
+ja: 振り子が、ゆっくりゆれておりますな。
+en: The pendulum swings slowly.
+
+ja: 時計が動き出しましたな。時間は……あとで合わせてさしあげましょう。
+en: The clock is running. I'll set the time for him later.
+
+ja: 針が止まったまま。いつから止まっているのでしょう。
+en: The hands are frozen. How long has it been stopped?
+
+ja: どっしりした木の柱時計。お店と同じくらい、古いものでしょうな。
+en: A sturdy wooden grandfather clock. Probably as old as the cafe.
+
+ja: ダイヤルは、もう合っておりますぞ。
+en: The dial is already set.
+
+ja: （ダイヤルを、指でぐるっと回してみよう）
+en: (Turn the dial around with your finger.)
+
+ja: 古いカギ穴。……このカギ穴、どこかで見たカギの形に似ておりますな。
+en: An old keyhole. ...It resembles a key I've seen somewhere.
+
+ja: ダイヤルの下に、古いカギ穴。……まずはダイヤルからでしょうか。
+en: An old keyhole under the dial. ...The dial first, perhaps?
+
+ja: 背の高い、古い木の戸棚。しっかり閉まっておりますな。
+en: A tall old wooden cupboard, shut tight.
+
+ja: ゴリゴリ……ゴリ……コトン。
+en: Grind, grind... grind... clunk.
+
+ja: おや？　ミルの下の引き出しに、何か落ちた音がしましたな。
+en: Hm? Something dropped into the drawer under the mill.
+
+ja: カチリ。ダイヤルの奥で、何かが外れる音がした。
+en: Click. Something came loose behind the dial.
+
+ja: 開いた……と思いきや、まだ開きませんな。下のカギ穴も、ですか。
+en: Open... or not. The keyhole below too, then.
+
+ja: シュッ。マッチをすって、ランプに火をつけた。
+en: Fwsh. I struck a match and lit the lamp.
+
+ja: お店が、やわらかい光につつまれた。
+en: The cafe filled with a soft glow.
+
+ja: これで、よく見えますな。……あの戸棚が、マスターのお話のものでしょうか。
+en: Now I can see. ...Is that the cupboard the master mentioned?
+
+ja: ゼンマイ巻きをさして、ギリ、ギリ、ギリ……と巻いた。
+en: I inserted the winding key and wound it, creak, creak, creak...
+
+ja: チク、タク、チク、タク……。柱時計が動き出した。
+en: Tick, tock, tick, tock... The grandfather clock came to life.
+
+ja: カチャ。振り子の扉が、少しだけ開いた。
+en: Click. The pendulum door opened a crack.
+
+ja: この形のままでは、穴にさせませんな。……持ち物の中で、もう少し調べてみましょうか。
+en: It won't fit the hole like this. ...Let me examine it more closely in my items.
+
+ja: カギは入りましたが、回りませんな。ダイヤルのほうが先でしょうか。
+en: The key goes in, but won't turn. The dial first, perhaps?
+
+ja: 古いカギ……この時計のカギ穴とは、形がちがいますな。
+en: The old key... it's the wrong shape for this clock.
+
+ja: 歯車のようなものを、よく調べてみた。
+en: I examined the gear-like thing closely.
+
+ja: 真ん中の棒をひっぱると、パチン、とT字の形に開いた！
+en: Pulling the rod in the middle, it snapped open into a T shape!
+
+ja: 「ゼンマイ巻き」になった。
+en: It became a "Winding Key".
+
+ja: なるほど、時計のゼンマイを巻く道具でしたか。
+en: I see, a tool for winding a clock.
+
+ja: T字のゼンマイ巻き。先っぽを、どこかの穴にさして回すのでしょうな。
+en: A T-shaped winding key. The tip must go into a hole somewhere.
+
+ja: マッチ。ランプに火をつけられそうですな。
+en: Matches. These should light the lamp.
+
+ja: 昼に骨董市で手に入れた、古い小さなカギ。持ち手に、ひつじのような模様が彫ってありますな。
+en: The old little key from the antique fair. Its handle is carved with something like a sheep.
+
+ja: 古いカギを差しこんで回すと……カチャリ。
+en: I inserted the old key and turned it... click.
+
+ja: 戸棚の扉が、ゆっくり開いた。
+en: The cupboard door slowly opened.
+
+ja: 開いた……！　ららすけさん、そのカギ、どこで？
+en: It opened...! Lalasuke, where did you get that key?
+
+ja: 今日の昼、骨董市で。からくり箱の中に入っていたのです。
+en: At the antique fair today. It was inside a puzzle box.
+
+ja: からくり箱……！　それ、前にぼくが手放した箱だよ。
+en: A puzzle box...! That's the box I gave away!
+
+ja: 大事なカギを箱にしまったら、開け方を忘れちゃってね。箱ごと、骨董屋さんに引き取ってもらったんだ。
+en: I put the precious key in the box, then forgot how to open it. So I let an antique dealer take the whole box.
+
+ja: ……それは、なんとも。
+en: ...Well, I'll be.
+
+ja: ふふ、はずかしい話だね。……あ、あった。
+en: Heh, how embarrassing. ...Ah, here it is.
+
+ja: 戸棚の中には、古いノートが一冊。
+en: Inside the cupboard was a single old notebook.
+
+ja: ぼくがお店を始めたころの、はじめてのココアのレシピだよ。
+en: My very first cocoa recipe, from when I opened the cafe.
+
+ja: 1行目は……「お砂糖は多めに」。ふふ、若かったなあ。
+en: The first line... "Plenty of sugar." Heh, I was young.
+
+ja: ありがとう、ららすけさん。よかったら、このレシピ、書き写していって。
+en: Thank you, Lalasuke. If you like, copy down this recipe.
+
+ja: これはありがたい。秘密のレシピ、ちょうだいいたします。
+en: How kind. I shall gratefully take the secret recipe.
