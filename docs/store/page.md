@@ -94,3 +94,33 @@ X: @lalakurosoft
 - AI generation disclosure: Yes（画像・テキスト・音・コードすべて AI を使用）
 - Languages: English, Japanese ／ Inputs: Mouse, Touchscreen
 - Cover image: images/cover_en.png ／ Screenshots: _en を先に、_ja も何枚か
+
+## 公開先
+- itch.io: https://lalasuke.itch.io/kuma-escape
+- PLiCy: https://plicy.net/GamePlay/244607
+- ページの色（くろすけ案 A 夕焼けアプリコット）: 背景 #F6DCC8 ／ 2つめ #FFF6EC ／ 文字 #5A4636 ／ リンク・ボタン #C0603A
+
+## X の告知文（画像つき: note-header・3_hiru_2_slide・6_dial・7_owari_3_cocoa、英語は _en）
+
+日本語（249/280）:
+```text
+新作ゲーム「くま紳士の脱出日和」🗝️
+
+妹がかくした玄関のカギ、骨董市のからくり箱、喫茶店の開かずの戸棚。
+くま紳士の1日を、朝・昼・晩の3つの脱出ゲームで🐻
+好きな順に、ブラウザですぐ遊べます！
+▶ https://plicy.net/GamePlay/244607
+
+#フリーゲーム #PLiCy #脱出ゲーム
+```
+
+英語（返信につなげる用、272/280）:
+```text
+New game: The Bear Gentleman's Fine Day for Escaping 🗝️
+
+A hidden key, a puzzle box, a cupboard no one can open. Three cozy escape rooms: morning, noon and night. Play in any order, right in your browser (EN/JP).
+
+▶ https://lalasuke.itch.io/kuma-escape
+
+#indiegame #itchio #escaperoom
+```
