@@ -14,6 +14,7 @@ const STAGE_FILES := {
 	"asa": "res://scenes/stage_asa.gd",
 	"hiru": "res://scenes/stage_hiru.gd",
 	"yoru": "res://scenes/stage_yoru.gd",
+	"owari": "res://scenes/stage_owari.gd",
 }
 # 話すときに絵の右に出す立ち絵
 const CH_FILES := {
@@ -21,7 +22,7 @@ const CH_FILES := {
 	"マスター": "res://art/ch/hitsuji.png",
 	"妹ぐま": "res://art/ch/imouto.png",
 }
-const STAGE_NAMES := {"asa": "朝・お家", "hiru": "昼・骨董市", "yoru": "晩・閉店後の喫茶店"}
+const STAGE_NAMES := {"asa": "朝・お家", "hiru": "昼・骨董市", "yoru": "晩・閉店後の喫茶店", "owari": "1日のおわり"}
 const STAGE_ORDER := ["asa", "hiru", "yoru"]
 var save_path := "user://save.cfg"   # テストのときは別のファイルにする
 
@@ -168,7 +169,8 @@ func title() -> void:
 	var all_clear := STAGE_ORDER.all(func(i): return is_clear(i))
 	var e := _button("1日のおわり" if all_clear else "？？？（3つクリアで見られます）", 28, 560, 90)
 	e.position = Vector2(80, y + 20)
-	e.disabled = true   # まだ作っていない
+	e.disabled = not all_clear
+	e.pressed.connect(start_stage.bind("owari"))
 	root.add_child(e)
 
 
@@ -194,10 +196,12 @@ func _build_stage_ui() -> void:
 	name_l.position = Vector2(24, 28)
 	name_l.size = Vector2(360, 44)
 	root.add_child(name_l)
-	var hint := _button(stage.hint_label, 24, 150, 64)
-	hint.position = Vector2(400, 18)
-	hint.pressed.connect(_on_hint)
-	root.add_child(hint)
+	var story_only: bool = "story_only" in stage   # 「1日のおわり」は読むだけ（ヒント・持ち物なし）
+	if not story_only:
+		var hint := _button(stage.hint_label, 24, 150, 64)
+		hint.position = Vector2(400, 18)
+		hint.pressed.connect(_on_hint)
+		root.add_child(hint)
 	var quit := _button("タイトル", 24, 130, 64)
 	quit.position = Vector2(566, 18)
 	quit.pressed.connect(_on_quit)
@@ -251,6 +255,11 @@ func _build_stage_ui() -> void:
 	msg_mark.size = Vector2(40, 30)
 	root.add_child(msg_mark)
 	# 持ち物
+	inv_row = null
+	if story_only:
+		inv_info = null
+		_add_tap_catch()
+		return
 	var inv_t := _label("持ち物", 24, Color("8a6a5a"))
 	inv_t.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 	inv_t.position = Vector2(28, 1004)
@@ -265,7 +274,12 @@ func _build_stage_ui() -> void:
 	inv_info.position = Vector2(28, 1170)
 	inv_info.size = Vector2(664, 80)
 	root.add_child(inv_info)
-	# 会話中に画面のどこを押しても次へ進むための、透明なボタン
+	_add_tap_catch()
+	_refresh_inv()
+
+
+# 会話中に画面のどこを押しても次へ進むための、透明なボタン
+func _add_tap_catch() -> void:
 	tap_catch = Button.new()
 	tap_catch.flat = true
 	tap_catch.position = Vector2.ZERO
@@ -274,7 +288,6 @@ func _build_stage_ui() -> void:
 	tap_catch.pressed.connect(_talk_next)
 	tap_catch.visible = false
 	root.add_child(tap_catch)
-	_refresh_inv()
 
 
 func goto_view(v: String) -> void:
@@ -500,5 +513,33 @@ func clear_stage() -> void:
 		root.add_child(s)
 	var b := _button("タイトルへ", 32)
 	b.position = Vector2(100, 640)
+	b.pressed.connect(title)
+	root.add_child(b)
+
+
+# 「1日のおわり」を読み終えたとき
+func finish_ending() -> void:
+	save.set_value("story", "ending", true)
+	_save()
+	Snd.sfx("jingle")
+	_clear()
+	var t := _label("おしまい", 56, BROWN)
+	t.position = Vector2(0, 300)
+	t.size = Vector2(720, 80)
+	root.add_child(t)
+	var s := _label("くま紳士の1日に、おつきあいいただき\nありがとうございました", 28, Color("6a5040"))
+	s.position = Vector2(40, 410)
+	s.size = Vector2(640, 100)
+	root.add_child(s)
+	var n := 0
+	for id in ["asa", "hiru", "yoru"]:
+		if has_kibori(id):
+			n += 1
+	var k := _label("小さな木彫り　%d／3" % n + ("" if n == 3 else "\nタイトルで、どのステージにまだ隠れているか見られます"), 26, ACCENT)
+	k.position = Vector2(40, 540)
+	k.size = Vector2(640, 100)
+	root.add_child(k)
+	var b := _button("タイトルへ", 32)
+	b.position = Vector2(100, 700)
 	b.pressed.connect(title)
 	root.add_child(b)
