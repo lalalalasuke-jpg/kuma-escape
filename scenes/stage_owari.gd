@@ -141,7 +141,6 @@ func spot_enabled(_v: String, _s: String) -> bool:
 
 
 func start() -> void:
-	Snd.bgm("evening")
 	m.say([
 		["", "夜。骨董市と喫茶店をめぐって、くま紳士はお家に帰ってきた。"],
 		["妹ぐま", "おかえり、お兄ちゃん！　おみやげは？"],

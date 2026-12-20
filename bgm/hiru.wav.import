@@ -2,13 +2,13 @@
 
 importer="wav"
 type="AudioStreamWAV"
-uid="uid://bj6itsogw24qv"
-path="res://.godot/imported/star.wav-8c7cce0615a2fc570ce98cab0a4ac799.sample"
+uid="uid://cuhm5rogsxgsa"
+path="res://.godot/imported/hiru.wav-1b80537e5993db86d0f7443f599fb61d.sample"
 
 [deps]
 
-source_file="res://sfx/star.wav"
-dest_files=["res://.godot/imported/star.wav-8c7cce0615a2fc570ce98cab0a4ac799.sample"]
+source_file="res://bgm/hiru.wav"
+dest_files=["res://.godot/imported/hiru.wav-1b80537e5993db86d0f7443f599fb61d.sample"]
 
 [params]
 

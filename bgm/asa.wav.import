@@ -2,13 +2,13 @@
 
 importer="wav"
 type="AudioStreamWAV"
-uid="uid://q4mep6gxrb4y"
-path="res://.godot/imported/evening.wav-fc7528fa8f0fb42b320ed3fdb02266f1.sample"
+uid="uid://66uv25onavap"
+path="res://.godot/imported/asa.wav-1be3c841a30ca7370c74f939e4d7b345.sample"
 
 [deps]
 
-source_file="res://bgm/evening.wav"
-dest_files=["res://.godot/imported/evening.wav-fc7528fa8f0fb42b320ed3fdb02266f1.sample"]
+source_file="res://bgm/asa.wav"
+dest_files=["res://.godot/imported/asa.wav-1be3c841a30ca7370c74f939e4d7b345.sample"]
 
 [params]
 

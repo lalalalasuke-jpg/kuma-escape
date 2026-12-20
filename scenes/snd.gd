@@ -1,6 +1,6 @@
 extends Node
-# 音の係（自動で読みこまれる「Snd」）。どの画面からでも Snd.sfx("click") / Snd.bgm("day") で鳴らせる。
-# 音は tools/make_sounds.py で作ったもの（sfx/・bgm/）。
+# 音の係（自動で読みこまれる「Snd」）。どの画面からでも Snd.sfx("click") / Snd.bgm("asa") で鳴らせる。
+# 音は tools/make_sounds.py で作ったもの（sfx/・bgm/）。bgm/hiru.wav・sfx/paper.wav・sfx/sizzle.wav は和菓子修行の音。
 
 const SFX_VOL := {"tap": -10.0, "sizzle": -6.0, "paper": -3.0, "suzu": -4.0}
 var on := true

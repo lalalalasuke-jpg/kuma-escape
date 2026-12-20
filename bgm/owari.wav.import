@@ -2,13 +2,13 @@
 
 importer="wav"
 type="AudioStreamWAV"
-uid="uid://drkguty8gcio3"
-path="res://.godot/imported/shugyo.wav-1b2056ee5f4a7776ed5a303d8141213f.sample"
+uid="uid://8fdjbgueybp"
+path="res://.godot/imported/owari.wav-e41c45d8c2faa85451eb8f32f84c61b3.sample"
 
 [deps]
 
-source_file="res://bgm/shugyo.wav"
-dest_files=["res://.godot/imported/shugyo.wav-1b2056ee5f4a7776ed5a303d8141213f.sample"]
+source_file="res://bgm/owari.wav"
+dest_files=["res://.godot/imported/owari.wav-e41c45d8c2faa85451eb8f32f84c61b3.sample"]
 
 [params]
 

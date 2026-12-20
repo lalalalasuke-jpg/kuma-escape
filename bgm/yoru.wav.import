@@ -2,13 +2,13 @@
 
 importer="wav"
 type="AudioStreamWAV"
-uid="uid://di1eerh43ji4r"
-path="res://.godot/imported/suzu.wav-4787407d7ab836d0c49b726acae2e1bc.sample"
+uid="uid://evje7oukle4o"
+path="res://.godot/imported/yoru.wav-9c16c7996dce98ac22795930a35e5fa0.sample"
 
 [deps]
 
-source_file="res://sfx/suzu.wav"
-dest_files=["res://.godot/imported/suzu.wav-4787407d7ab836d0c49b726acae2e1bc.sample"]
+source_file="res://bgm/yoru.wav"
+dest_files=["res://.godot/imported/yoru.wav-9c16c7996dce98ac22795930a35e5fa0.sample"]
 
 [params]
 

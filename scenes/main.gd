@@ -24,6 +24,8 @@ const CH_FILES := {
 }
 const STAGE_NAMES := {"asa": "朝・お家", "hiru": "昼・骨董市", "yoru": "晩・閉店後の喫茶店", "owari": "1日のおわり"}
 const STAGE_ORDER := ["asa", "hiru", "yoru"]
+# ステージの曲（tools/make_sounds.py で作るオルゴールの曲。昼の骨董市＝神社だけ和風）
+const STAGE_BGM := {"asa": "asa", "hiru": "hiru", "yoru": "yoru", "owari": "owari"}
 var save_path := "user://save.cfg"   # テストのときは別のファイルにする
 
 var ui: CanvasLayer
@@ -144,7 +146,7 @@ func _save() -> void:
 # ---------------------------------------------------------------- タイトル
 func title() -> void:
 	stage = null
-	Snd.bgm("day")
+	Snd.bgm("asa")
 	_clear()
 	var y := 380.0
 	var head := _tex("res://art/title/header.png" if Tr.lang == "ja" else "res://art/title/header_en.png")   # 表紙の絵（note・itch と同じ。tools/make_cover.py で作る）
@@ -210,6 +212,7 @@ func start_stage(id: String) -> void:
 	items = []
 	selected = ""
 	flags = {}
+	Snd.bgm(STAGE_BGM[id])
 	stage = load(STAGE_FILES[id]).new()
 	stage.m = self
 	_build_stage_ui()
