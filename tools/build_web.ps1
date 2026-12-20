@@ -16,7 +16,7 @@ if ($LASTEXITCODE -ne 0) { throw "エクスポート失敗 (exit $LASTEXITCODE)�
 
 New-Item -ItemType File -Force (Join-Path $out ".nojekyll") | Out-Null
 $idx = Join-Path $out "index.html"
-(Get-Content $idx -Raw) -replace '</head>', "  <meta name=`"robots`" content=`"noindex`">`n</head>" |
+(Get-Content $idx -Raw -Encoding UTF8) -replace '</head>', "  <meta name=`"robots`" content=`"noindex`">`n</head>" |
 	Set-Content -NoNewline -Encoding utf8 $idx
 
 Write-Host "done -> $out   (python tools\serve_web.py で確認)"

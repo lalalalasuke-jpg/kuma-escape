@@ -61,6 +61,7 @@ var talk_cb := Callable()
 func _ready() -> void:
 	save.load(save_path)
 	Tr.lang = str(save.get_value("settings", "lang", "ja" if OS.get_locale_language() == "ja" else "en"))
+	Snd.on = bool(save.get_value("settings", "sound", true))
 	if OS.get_environment("KE_LANG") != "":   # テスト用（KE_LANG=en で英語）
 		Tr.lang = OS.get_environment("KE_LANG")
 	ui = CanvasLayer.new()
@@ -201,6 +202,15 @@ func title() -> void:
 		_save()
 		title())
 	root.add_child(lg)
+	# 音のオン・オフ
+	var snd := _button("♪" if Snd.on else "♪ off", 24, 110, 60)
+	snd.position = Vector2(430, 20)
+	snd.pressed.connect(func():
+		Snd.toggle()
+		save.set_value("settings", "sound", Snd.on)
+		_save()
+		snd.text = "♪" if Snd.on else "♪ off")
+	root.add_child(snd)
 	e.pressed.connect(start_stage.bind("owari"))
 	root.add_child(e)
 
